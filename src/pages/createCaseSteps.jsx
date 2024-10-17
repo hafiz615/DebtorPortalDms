@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Colors } from "../config/default";
-import AppLogo from "../assets/image 7 (1).png";
+import AppLogo from "../assets/appLogo.png";
 import TextButton from "../components/textButton";
 import Introduction from "./introduction";
 import { useNavigate } from "react-router-dom";
@@ -8,10 +8,17 @@ import CaseStepper from "./stepper";
 import Summary from "./summary";
 import SelectPlan from "../screens/selectPlan";
 import Agreement from "../screens/agreement";
+import { Grid } from "@mui/material";
+import { useSelector } from "react-redux";
+// import { useSelector } from "react-redux";
 
 export default function CreateCaseSteps() {
   const [createCaseSteps, setCreateCaseSteps] = useState(0);
+  const userInfo = useSelector((state) => state.user.user);
   const navigate = useNavigate();
+
+  console.log(userInfo);
+
   const handleBack = () => {
     if (createCaseSteps > 0) {
       setCreateCaseSteps(createCaseSteps - 1);
@@ -23,14 +30,28 @@ export default function CreateCaseSteps() {
     setCreateCaseSteps(createCaseSteps + 1);
   };
   return (
-    <div
-      style={{
+    <Grid
+      sx={{
         width: "100%",
         height: "100vh",
         background: Colors.GRADIENT,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        overflowY: "auto",
+        "&::-webkit-scrollbar": {
+          width: "5px",
+        },
+        "&::-webkit-scrollbar-thumb": {
+          backgroundColor: "#E5E5E5",
+          borderRadius: "8px",
+        },
+        "&::-webkit-scrollbar-track": {
+          marginTop: ".8rem",
+          marginBottom: ".8rem",
+          backgroundColor: Colors.WHITE,
+          borderRadius: "8px",
+        },
       }}
     >
       <div
@@ -65,11 +86,13 @@ export default function CreateCaseSteps() {
         {createCaseSteps === 4 && <Agreement />}
 
         {createCaseSteps === 0 && (
-          <div
-            style={{
+          <Grid
+            sx={{
               display: "flex",
               width: "100%",
+              flexDirection: { xs: "column", md: "row" },
               justifyContent: "center",
+              alignItems: { xs: "center", md: "unset" },
               gap: "10px",
               position: "absolute",
               bottom: "12vh",
@@ -84,6 +107,7 @@ export default function CreateCaseSteps() {
               hoverColor={Colors.DIM_GRAY}
               fontColor={Colors.DARK_GRAY}
               onClick={handleBack}
+              disabled={createCaseSteps === 0}
               marginTop="1rem"
               height="2rem"
             />
@@ -96,9 +120,9 @@ export default function CreateCaseSteps() {
               marginTop="1rem"
               height="2rem"
             />
-          </div>
+          </Grid>
         )}
       </div>
-    </div>
+    </Grid>
   );
 }

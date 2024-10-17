@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+// import { useDispatch } from "react-redux";
 
 import { Typography, TextField, Grid, FormHelperText } from "@mui/material";
 import InputLabel from "@mui/material/InputLabel";
@@ -19,26 +19,21 @@ import { isEmailValid } from "../config/common";
 
 function ClearHeadLogin() {
   //   const { showToast } = useToast();
-  const dispatch = useDispatch();
-  const [loading, setLoading] = useState(false);
+  // const dispatch = useDispatch();
+  // const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [emailError, setEmailError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const smallScreen = useMediaQuery("(min-width:250px) and (max-width:900px)");
+  const navigate = useNavigate();
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
+
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
   };
-  useEffect(() => {
-    const auth = localStorage.getItem("token");
-    if (auth) {
-      navigate("/home");
-    }
-  }, []);
-  const navigate = useNavigate();
 
   const handleLoginForm = async () => {
     //   setLoading(true);
@@ -133,9 +128,9 @@ function ClearHeadLogin() {
         alignItems: "center",
       }}
     >
-      <div
-        style={{
-          width: "22vw",
+      <Grid
+        sx={{
+          width: { xs: "80%", md: "22vw" },
           display: "flex",
           flexDirection: "column",
           backgroundColor: Colors.WHITE,
@@ -223,12 +218,12 @@ function ClearHeadLogin() {
           backgroundColor={Colors.SKY_BLUE}
           hoverColor={Colors.SKY_BLUE}
           borderRadius="20px"
-          loading={loading}
+          // loading={loading}
           marginTop="1rem"
           height="2.5rem"
           loginFont="600"
         />
-      </div>
+      </Grid>
     </Grid>
   );
 }

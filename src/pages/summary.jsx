@@ -15,6 +15,7 @@ import TextButton from "../components/textButton";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import { isEqual } from "lodash";
 import Graphs from "../components/graphs";
+// import AppointmentScheduler from "../components/appointmentScheduler";
 
 const salesData = [
   { month: "Jan", sales: 100000, profitMargin: 1 },
@@ -86,7 +87,14 @@ const Summary = ({ setCreateCaseSteps }) => {
   };
 
   return (
-    <div>
+    <div
+      style={{
+        backgroundColor: Colors.WHITE,
+        borderBottomRightRadius: "10px",
+        borderBottomLeftRadius: "10px",
+        paddingBottom: "2rem",
+      }}
+    >
       <Typography
         sx={{ textAlign: "center", fontFamily: FONT_FAMILY, mt: "10px" }}
       >
@@ -108,27 +116,30 @@ const Summary = ({ setCreateCaseSteps }) => {
             borderRadius: "5px",
             width: "85%",
             marginTop: "1rem",
-            height: "55vh",
-            overflowY: "auto",
-            "&::-webkit-scrollbar": {
-              width: "5px",
-            },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#E5E5E5",
-              borderRadius: "8px",
-            },
-            "&::-webkit-scrollbar-track": {
-              marginTop: ".8rem",
-              marginBottom: ".8rem",
-              backgroundColor: Colors.WHITE,
-              borderRadius: "8px",
-            },
           }}
         >
+          {/* <AppointmentScheduler /> */}
+
+          <Typography sx={commonTextStyles}>
+            What we offer in following plan
+          </Typography>
+          <Grid sx={{ width: "100%", height: { xs: "30vh", md: "60vh" } }}>
+            <iframe
+              style={{ borderRadius: "10px" }}
+              width="100%"
+              height="100%"
+              src="https://www.youtube.com/embed/tgbNymZ7vqY"
+              title="Embedded Video"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </Grid>
+
           {/* Plan Section */}
           <Typography sx={commonTextStyles}>Select Plan</Typography>
           <Grid container spacing={2}>
-            <Grid item xs={4}>
+            <Grid item xs={12} md={4}>
               <Card sx={{ borderRadius: "10px" }}>
                 <CardContent sx={{ padding: 0 }}>
                   <Typography
@@ -176,7 +187,7 @@ const Summary = ({ setCreateCaseSteps }) => {
                 </CardContent>
               </Card>
             </Grid>
-            <Grid item xs={4}>
+            <Grid item xs={12} md={4}>
               <Card
                 style={{
                   border: `2px solid ${Colors.PURPLE}`,
@@ -229,7 +240,7 @@ const Summary = ({ setCreateCaseSteps }) => {
                 </CardContent>
               </Card>
             </Grid>
-            <Grid item xs={4}>
+            <Grid item xs={12} md={4}>
               <Card sx={{ borderRadius: "10px" }}>
                 <CardContent sx={{ padding: 0 }}>
                   <Typography
@@ -286,7 +297,7 @@ const Summary = ({ setCreateCaseSteps }) => {
           {/* Business Details */}
           <Typography sx={commonTextStyles}>Business Details</Typography>
           <Grid container spacing={2}>
-            <Grid item xs={6}>
+            <Grid item xs={12} md={6}>
               <Paper
                 style={{
                   padding: "2rem 1rem",
@@ -311,7 +322,7 @@ const Summary = ({ setCreateCaseSteps }) => {
                 </Typography>
               </Paper>
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={12} md={6}>
               <Paper
                 style={{
                   padding: "2rem 1rem",

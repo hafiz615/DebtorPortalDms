@@ -88,7 +88,13 @@ const CreditorsDetail = () => {
               Creditor {index + 1}
             </Typography>
           </div>
-          <div style={{ display: "flex", gap: "10px" }}>
+          <Grid
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              gap: { xs: "0px", md: "10px" },
+            }}
+          >
             <CustomTextField
               label="Payback Amount"
               value={creditor.paybackAmount}
@@ -115,7 +121,7 @@ const CreditorsDetail = () => {
               value={creditor.apr}
               onChange={(e) => handleInputChange(index, "apr", e.target.value)}
             />
-          </div>
+          </Grid>
         </div>
       ))}
     </Grid>

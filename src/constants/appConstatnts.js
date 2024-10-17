@@ -1,3 +1,8 @@
+export const baseUrl = () => {
+  let BASE_URL = "https://debt-staging.hpdemos.co/api";
+  return BASE_URL;
+};
+
 export const fonts = {
   LARGE: "16px",
   MEDIUM: "14px",

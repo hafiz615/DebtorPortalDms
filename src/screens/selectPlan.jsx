@@ -41,7 +41,14 @@ export default function SelectPlan({ setCreateCaseSteps }) {
   const [selectedValue, setSelectedValue] = useState("lumpSum");
 
   return (
-    <div>
+    <div
+      style={{
+        backgroundColor: Colors.WHITE,
+        borderBottomRightRadius: "10px",
+        borderBottomLeftRadius: "10px",
+        paddingBottom: "2rem",
+      }}
+    >
       <Typography
         sx={{ textAlign: "center", fontFamily: FONT_FAMILY, mt: "10px" }}
       >
@@ -62,25 +69,10 @@ export default function SelectPlan({ setCreateCaseSteps }) {
             borderRadius: "5px",
             width: "85%",
             marginTop: "1rem",
-            height: "55vh",
-            overflowY: "auto",
-            "&::-webkit-scrollbar": {
-              width: "5px",
-            },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#E5E5E5",
-              borderRadius: "8px",
-            },
-            "&::-webkit-scrollbar-track": {
-              marginTop: ".8rem",
-              marginBottom: ".8rem",
-              backgroundColor: Colors.WHITE,
-              borderRadius: "8px",
-            },
           }}
         >
           <Grid container sx={{ justifyContent: "center" }}>
-            <Grid item xs={3}>
+            <Grid item xs={12} md={3}>
               <Card
                 sx={{ borderRadius: "10px", backgroundColor: Colors.PURPLE }}
               >
@@ -120,7 +112,8 @@ export default function SelectPlan({ setCreateCaseSteps }) {
               <Grid
                 container
                 item
-                xs={2.75}
+                xs={12}
+                md={2.75}
                 sx={{
                   justifyContent: "center",
                   alignItems: "center",
@@ -128,6 +121,7 @@ export default function SelectPlan({ setCreateCaseSteps }) {
                   border: `3px solid ${Colors.PURPLE}`,
                   borderRadius: "16px",
                   height: "10rem",
+                  mb: { xs: "10px", md: "0" },
                 }}
               >
                 <Typography
@@ -163,12 +157,12 @@ export default function SelectPlan({ setCreateCaseSteps }) {
               justifyContent: "center",
             }}
           >
-            <div style={{ width: "30%" }}>
+            <Grid sx={{ width: { xs: "100%", md: "30%" } }}>
               <PaymentOptions
                 selectedValue={selectedValue}
                 setSelectedValue={setSelectedValue}
               />
-            </div>
+            </Grid>
           </div>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <TextButton

@@ -1,16 +1,12 @@
 import React from "react";
+import { formatDate } from "../config/common";
 
-const PaymentCard = ({
-  creditorName,
-  amount,
-  nextDueDate,
-  upcomingPayment,
-}) => {
+const PaymentCard = ({ companyName, paymentData, index }) => {
   return (
     <div className="payment-card">
       <div className="card-header">
-        <p>{creditorName}</p>
-        <p>${amount}</p>
+        <p>{companyName}</p>
+        <p>${paymentData[index]?.amount}</p>
       </div>
       <div
         className="card-status-payment"
@@ -20,11 +16,11 @@ const PaymentCard = ({
         }}
       >
         <p style={{ fontWeight: "700" }}>Next Due Date</p>
-        <p>{nextDueDate}</p>
+        <p>{formatDate(paymentData[index]?.dueDate)}</p>
       </div>
       <div className="card-status-payment">
         <p style={{ fontWeight: "700" }}>Upcoming Payment</p>
-        <p>${upcomingPayment}</p>
+        <p>${paymentData[index]?.amount}</p>
       </div>
     </div>
   );

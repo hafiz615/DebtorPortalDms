@@ -43,7 +43,7 @@ export default function Graphs({ salesData, title }) {
               dataKey="sales"
               stroke={Colors.PURPLE}
               fill={Colors.PURPLE}
-              fillOpacity={0.1}
+              fillOpacity={1}
             />
             <Line
               type="monotone"

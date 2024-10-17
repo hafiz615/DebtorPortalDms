@@ -38,8 +38,14 @@ export default function Introduction() {
           flexDirection: { xs: "column", md: "row" },
         }}
       >
-        <Grid sx={{ width: { xs: "100%", md: "50%" }, height: "40vh" }}>
+        <Grid
+          sx={{
+            width: { xs: "100%", md: "50%" },
+            height: "40vh",
+          }}
+        >
           <iframe
+            style={{ borderRadius: "10px" }}
             width="100%"
             height="100%"
             src="https://www.youtube.com/embed/tgbNymZ7vqY"

@@ -25,6 +25,20 @@ code {
   width: 80%;
 }
 
+@media only screen and (max-width: 900px) {
+  .dashboard {
+    width: 100vw;
+  }
+  .summary {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .summary-item {
+    font-size: 12px !important;
+  }
+}
+
 .summary-item {
   font-size: 20px;
   margin-right: 10px;
@@ -46,7 +60,7 @@ code {
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-right: 10px;
-  width: 25%;
+  width: 100%;
   border: 1px solid #e0e0e0;
 }
 
@@ -55,7 +69,7 @@ code {
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-right: 10px;
-  width: 25%;
+  width: 100%;
   border: 1px solid #e0e0e0;
 }
 
@@ -94,4 +108,111 @@ code {
 .upcoming-payments,
 .creditor-list {
   display: flex;
+  border: 1px solid #e0e0e0;
+  padding: 1rem 0px;
+  border-radius: 10px;
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-content {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+  flex-shrink: 0;
+  transition: transform 0.5s ease;
+}
+
+.carousel-btn {
+  background-color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 24px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.carousel-btn.prev {
+  left: 0;
+}
+
+.carousel-btn.next {
+  right: 0;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.appointment-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.date-selector {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.date-item {
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.date-item.selected {
+  background-color: #6c63ff;
+  color: #fff;
+}
+
+.time-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.time-item {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.time-item.selected {
+  background-color: #6c63ff;
+  color: #fff;
+}
+
+.book-btn {
+  background-color: #6c63ff;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+  border: none;
 }

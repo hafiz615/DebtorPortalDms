@@ -6,12 +6,17 @@ import reportWebVitals from "./reportWebVitals";
 import { Provider } from "react-redux";
 import { store } from "../src/redux/store/store";
 import "./index.css";
+import { ToastProvider } from "./toaster/toastContext";
+import CustomToaster from "./toaster/customToaster";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <Router>
     <Provider store={store}>
-      <App />
+      <ToastProvider>
+        <App />
+        <CustomToaster />
+      </ToastProvider>
     </Provider>
   </Router>
 );

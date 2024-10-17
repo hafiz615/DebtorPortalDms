@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { RadioGroup, FormControlLabel, Radio, Grid } from "@mui/material";
 import { Colors } from "../config/default";
 
@@ -46,7 +46,7 @@ const PaymentOptions = ({ selectedValue, setSelectedValue }) => {
 
         <Grid item container alignItems="center" justifyContent="space-between">
           <FormControlLabel
-            value="12months"
+            value="12 Weeks"
             control={
               <Radio
                 sx={{
@@ -55,7 +55,7 @@ const PaymentOptions = ({ selectedValue, setSelectedValue }) => {
                 }}
               />
             }
-            label="12 Months"
+            label="12 Weeks"
             sx={{ color: "#000", fontWeight: "500" }}
           />
           <span>$2,300.00</span>

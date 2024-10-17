@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { Colors } from "../config/default";
-import { FONT_FAMILY } from "../constants/appConstatnts";
+import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import CustomTextField from "../components/customField";
 import TextButton from "../components/textButton";
 import { useNavigate } from "react-router-dom";
@@ -13,7 +13,8 @@ const Agreement = () => {
   const commonTextStyles = {
     textAlign: "center",
     fontFamily: FONT_FAMILY,
-    width: "40%",
+    width: { xs: "90%", md: "40%" },
+    fontSize: { xs: fonts.SMALL, md: fonts.LARGE },
     mt: "1rem",
   };
 
@@ -37,8 +38,8 @@ const Agreement = () => {
 
       <Box
         sx={{
-          width: "50%",
-          height: "40vh",
+          width: { xs: "90%", md: "50%" },
+          height: { xs: "30vh", md: "40vh" },
           borderRadius: "8px",
           overflow: "hidden",
           border: "1px solid #ddd",
@@ -46,6 +47,7 @@ const Agreement = () => {
         }}
       >
         <iframe
+          style={{ borderRadius: "10px" }}
           width="100%"
           height="100%"
           src="https://www.youtube.com/embed/tgbNymZ7vqY"

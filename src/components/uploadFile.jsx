@@ -6,12 +6,12 @@ import { Colors } from "../config/default";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import UploadIcon from "../assets/Upload icon.png";
 
-export default function UploadMca() {
+export default function UploadFile({ type }) {
   const [files, setFiles] = useState([]);
 
   const onDrop = (acceptedFiles) => {
-    const pdfFiles = acceptedFiles.filter(
-      (file) => file.type === "application/pdf"
+    const pdfFiles = acceptedFiles?.filter(
+      (file) => file?.type === "application/pdf"
     );
 
     setFiles((prevFiles) => [...prevFiles, ...pdfFiles]);
@@ -42,7 +42,9 @@ export default function UploadMca() {
       <Typography
         sx={{ textAlign: "center", fontFamily: FONT_FAMILY, mt: "10px" }}
       >
-        You can upload MCA Contracts
+        {type === "mca"
+          ? "You can upload MCA Contracts"
+          : "You can upload Bank Statements"}
       </Typography>
       <Grid
         container
@@ -81,14 +83,14 @@ export default function UploadMca() {
             Supported format: PDF
           </p>
         </Grid>
-        {files.length === 0 && (
+        {files?.length === 0 && (
           <Grid sx={{ width: { xs: "100%", md: "50%" }, padding: "20px" }}>
             <Typography sx={{ textAlign: "center", fontFamily: FONT_FAMILY }}>
               No files uploaded yet.
             </Typography>
           </Grid>
         )}
-        {files.length > 0 && (
+        {files?.length > 0 && (
           <Grid
             sx={{
               display: "flex",
@@ -121,9 +123,9 @@ export default function UploadMca() {
                 },
               }}
             >
-              {files.map((file, index) => (
+              {files?.map((file, index) => (
                 <div
-                  key={file.name}
+                  key={index}
                   style={{
                     display: "flex",
                     alignItems: "center",

@@ -6,12 +6,16 @@ import MenuItem from "@mui/material/MenuItem";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Colors } from "../config/default";
 import googleLogo from "../assets/Google.png";
-import clearheadLogo from "../assets/image 8.png";
+import clearheadLogo from "../assets/Icon _ White.png";
 import { Typography } from "@mui/material";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import { useNavigate } from "react-router-dom";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../firebase/firebase";
+import { SignIn } from "../services/services";
+import { useToast } from "../toaster/toastContext";
+import { useDispatch } from "react-redux";
+import { setUser } from "../redux/slice/userSlice";
 
 const textStyling = { fontFamily: FONT_FAMILY, fontWeight: "700" };
 
@@ -59,6 +63,8 @@ export default function LoginSignup() {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const navigate = useNavigate();
+  const showToast = useToast();
+  const dispatch = useDispatch();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -72,21 +78,34 @@ export default function LoginSignup() {
     navigate("/clearHeadLogin");
   };
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     const provider = new GoogleAuthProvider();
-    signInWithPopup(auth, provider)?.then(async (res) => {
-      console.log(res);
-      navigate("/createCase");
-    });
+
+    try {
+      const res = await signInWithPopup(auth, provider);
+      if (res) {
+        const payload = {
+          name: res?.user?.displayName,
+          email: res?.user?.email,
+          phone: res?.user?.phoneNumber || "",
+          platform: "Google",
+        };
+        const response = await SignIn(payload);
+        if (response?.status === 201) {
+          dispatch(setUser(response?.data?.data?.user));
+          localStorage.setItem("token", response?.data?.data?.token);
+          navigate("/createCase");
+        } else {
+          const errorMessage = response?.response?.data?.message;
+          showToast(errorMessage, "error");
+        }
+      }
+    } catch (error) {}
   };
 
   return (
     <div style={{ width: "100%", display: "flex", justifyContent: "flex-end" }}>
       <Button
-        id="demo-customized-button"
-        aria-controls={open ? "demo-customized-menu" : undefined}
-        aria-haspopup="true"
-        aria-expanded={open ? "true" : undefined}
         variant="contained"
         disableElevation
         onClick={handleClick}
@@ -145,7 +164,7 @@ export default function LoginSignup() {
           >
             <div style={{ display: "flex", alignItems: "center" }}>
               <div style={{ width: "40px" }}>
-                <img src={clearheadLogo} alt="google" />
+                <img src={clearheadLogo} alt="google" height={20} width={20} />
               </div>
               <Typography sx={textStyling}>Sign in with Clearhead</Typography>
             </div>

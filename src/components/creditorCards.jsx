@@ -1,19 +1,19 @@
 import React from "react";
 
-const CreditorCard = ({ status, totalDebt, remainingDebt }) => {
+const CreditorCard = ({ creditorData, index }) => {
   return (
     <div className="creditor-card">
       <div className="card-status">
         <p>Status</p>
-        <p>{status}</p>
+        <p>{creditorData[index]?.status}</p>
       </div>
       <div className="card-status">
         <p>Total Debt</p>
-        <p>${totalDebt}</p>
+        <p>${creditorData[index]?.totalDebt}</p>
       </div>
       <div className="card-status">
         <p>Remaining Debt</p>
-        <p>${remainingDebt}</p>
+        <p>${creditorData[index]?.remaining}</p>
       </div>
     </div>
   );

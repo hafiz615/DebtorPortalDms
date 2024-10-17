@@ -1,68 +1,43 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import CssBaseline from "@mui/material/CssBaseline";
-import MenuIcon from "@mui/icons-material/Menu";
-import List from "@mui/material/List";
-import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
+import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import MenuIcon from "@mui/icons-material/Menu";
 import {
   Home,
-  ChevronLeft,
-  ChevronRight,
   QuestionAnswer,
   CastConnected,
   ContactPage,
   SupportAgent,
 } from "@mui/icons-material";
-
-import ListItemText from "@mui/material/ListItemText";
-
 import { Colors } from "../config/default";
 import NavBar from "./navbar";
+import logo from "../assets/appLogo.png";
+import { useMediaQuery } from "@mui/material";
 
 const drawerWidth = 300;
-const closedDrawerWidth = 60;
 
-const Main = styled("main", { shouldForwardProp: (prop) => prop !== "open" })(
-  ({ theme, open }) => ({
-    flexGrow: 1,
-    padding: theme.spacing(0),
-    transition: theme.transitions.create(["margin", "width"], {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.leavingScreen * 2,
-    }),
-    marginLeft: `-${closedDrawerWidth}px`,
-    ...(open && {
-      transition: theme.transitions.create(["margin", "width"], {
-        easing: theme.transitions.easing.easeOut,
-        duration: theme.transitions.duration.enteringScreen * 2,
-      }),
-      marginLeft: `0`,
-    }),
-    ...(!open && {
-      transition: theme.transitions.create(["margin", "width"], {
-        easing: theme.transitions.easing.easeOut,
-        duration: theme.transitions.duration.enteringScreen * 2,
-      }),
-      marginLeft: `0`,
-    }),
-  })
-);
+const Main = styled("main")(({ open }) => ({
+  flexGrow: 1,
+  padding: 0,
+}));
 
 const DrawerHeader = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  ...theme.mixins.toolbar,
+  padding: theme.spacing(0, 1),
   justifyContent: "flex-end",
   background: Colors.PURPLE,
+  ...theme.mixins.toolbar,
 }));
 
 export default function PersistentDrawerLeft({ children }) {
@@ -71,37 +46,14 @@ export default function PersistentDrawerLeft({ children }) {
   const [selectedItem, setSelectedItem] = useState(routeFound || "Home");
   const [open, setOpen] = useState(true);
   const navigate = useNavigate();
+  const smallScreen = useMediaQuery("(max-width:900px)");
 
-  const handleDrawerOpen = () => {
-    setOpen(true);
+  const navigateHome = () => {
+    localStorage.setItem("route", "home");
+    navigate("/home");
   };
 
-  const handleDrawerClose = () => {
-    setOpen(false);
-  };
-
-  useEffect(() => {
-    const handleItemClick = (text) => {
-      //   localStorage.setItem("route", text);
-      switch (text) {
-        case "Home":
-          navigate("/home");
-          break;
-        case "FAQ":
-          navigate("/FAQ");
-          break;
-        case "How to Use":
-          navigate("/HowToUse");
-          break;
-        default:
-          break;
-      }
-    };
-
-    handleItemClick(selectedItem);
-  }, [selectedItem, navigate]);
-
-  const menuItems = [
+  const DrawerTabs = [
     { text: "Home", icon: <Home /> },
     { text: "FAQ", icon: <QuestionAnswer /> },
     { text: "How to Use", icon: <CastConnected /> },
@@ -109,133 +61,105 @@ export default function PersistentDrawerLeft({ children }) {
     { text: "Contact Settlement Expert", icon: <SupportAgent /> },
   ];
 
+  useEffect(() => {
+    const handleItemClick = (text) => {
+      localStorage.setItem("route", text);
+      const routes = {
+        Home: "/home",
+        FAQ: "/faq",
+        "How to Use": "/usage",
+        "Contact Support": "/support",
+        "Contact Settlement Expert": "/contact",
+      };
+      navigate(routes[text]);
+    };
+
+    handleItemClick(selectedItem);
+  }, [selectedItem, navigate]);
+
+  useEffect(() => {
+    if (smallScreen) {
+      setOpen(false);
+    }
+  }, [smallScreen]);
+
   return (
-    <Box
-      sx={{
-        display: "flex",
-      }}
-    >
+    <Box sx={{ display: "flex" }}>
       <CssBaseline />
-      <NavBar onClick={handleDrawerOpen} />
-      <Drawer
+      <NavBar />
+      <IconButton
+        onClick={() => setOpen(!open)}
         sx={{
-          zIndex: 1,
-          width: open ? drawerWidth : closedDrawerWidth,
-          flexShrink: 0,
-          transition: theme.transitions.create(["width"], {
+          position: "fixed",
+          top: "10px",
+          transition: "left 0.3s ease",
+          zIndex: 1300,
+          left: "10px",
+        }}
+      >
+        <MenuIcon sx={{ color: Colors.WHITE }} />
+      </IconButton>
+
+      <Drawer
+        variant="persistent"
+        anchor="left"
+        open={open}
+        sx={{
+          width: open ? drawerWidth : "10px",
+          transition: theme.transitions.create("width", {
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.leavingScreen,
           }),
           "& .MuiDrawer-paper": {
-            width: open ? drawerWidth : closedDrawerWidth,
-            boxSizing: "border-box",
+            width: open ? drawerWidth : 60,
             overflowX: "hidden",
-            transition: theme.transitions.create(["width"], {
-              easing: theme.transitions.easing.sharp,
-              duration: theme.transitions.duration.leavingScreen,
-            }),
+            transition: "width 0.3s ease",
           },
         }}
-        variant="permanent"
-        anchor="left"
-        open={open}
       >
-        <DrawerHeader>
-          {open ? (
-            <IconButton
-              size="large"
-              onClick={handleDrawerClose}
-              sx={{ color: Colors.SKY_BLUE }}
-            >
-              {theme.direction === "ltr" ? (
-                <ChevronLeft
-                  sx={{
-                    color: Colors.WHITE,
-                    backgroundColor: Colors.SKY_BLUE,
-                    padding: "0.3rem",
-                    borderRadius: "50%",
-                    fontSize: "2.5rem",
-                  }}
-                />
-              ) : (
-                <ChevronRight
-                  sx={{
-                    color: Colors.WHITE,
-                    backgroundColor: Colors.SKY_BLUE,
-                    padding: "0.3rem",
-                    borderRadius: "50%",
-                    fontSize: "1.8rem",
-                  }}
-                />
-              )}
-            </IconButton>
-          ) : (
-            <IconButton
-              size="large"
-              edge="start"
-              aria-label="open drawer"
-              onClick={handleDrawerOpen}
-              sx={{ color: Colors.SKY_BLUE }}
-            >
-              <MenuIcon
-                sx={{
-                  color: Colors.WHITE,
-                  backgroundColor: Colors.SKY_BLUE,
-                  padding: "0.3rem",
-                  borderRadius: "50%",
-                  fontSize: "2.5rem",
-                }}
-              />
-            </IconButton>
-          )}
-        </DrawerHeader>
-        <Divider />
+        <DrawerHeader />
+        <div
+          style={{
+            width: "100%",
+            paddingLeft: "10px",
+            margin: "1rem 0rem",
+          }}
+        >
+          <img
+            onClick={navigateHome}
+            style={{ cursor: "pointer" }}
+            src={logo}
+            alt="App Logo"
+            height={50}
+            width={150}
+          />
+        </div>
 
         <List>
-          {menuItems.map(({ text, icon }, index) => (
-            <ListItem key={text} disablePadding sx={{ display: "block" }}>
+          {DrawerTabs.map(({ text, icon }) => (
+            <ListItem key={text} disablePadding>
               <ListItemButton
                 onClick={() => setSelectedItem(text)}
+                selected={selectedItem === text}
                 sx={{
                   justifyContent: open ? "initial" : "center",
-                  px: 2.5,
-                  color: selectedItem === text ? Colors.SKY_BLUE : "inherit",
-                  ":hover": {
-                    backgroundColor: Colors.WHITE,
-                    color: Colors.SKY_BLUE,
-                  },
+                  color: selectedItem === text ? Colors.PURPLE : Colors.BLACK,
                 }}
               >
                 <ListItemIcon
                   sx={{
-                    minWidth: 0,
-                    mr: open ? 3 : "auto",
-                    justifyContent: "center",
-                    color:
-                      selectedItem === text
-                        ? Colors.PURPLE
-                        : Colors.SECONDARY_TEXT,
+                    color: selectedItem === text ? Colors.PURPLE : Colors.BLACK,
                   }}
                 >
                   {icon}
                 </ListItemIcon>
-
-                <ListItemText
-                  primary={text}
-                  sx={{
-                    opacity: open ? 1 : 0,
-                    fontFamily: "Nunito !important",
-                    color:
-                      selectedItem === text
-                        ? Colors.PURPLE
-                        : Colors.SECONDARY_TEXT,
-                  }}
-                />
+                {open && <ListItemText primary={text} />}
               </ListItemButton>
             </ListItem>
           ))}
         </List>
       </Drawer>
+
       <Main open={open}>
         <DrawerHeader />
         {children}

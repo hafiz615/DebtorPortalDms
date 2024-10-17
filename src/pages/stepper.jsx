@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { Grid, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import Stepper from "@mui/material/Stepper";
@@ -6,14 +6,14 @@ import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
 import { Colors } from "../config/default";
 import TextButton from "../components/textButton";
-import { useNavigate } from "react-router-dom";
-import UploadMca from "../components/uploadMca";
 import CreditorsDetail from "../screens/creditorsDetail";
+import UploadFile from "../components/uploadFile";
 
 export default function CaseStepper({ setCreateCaseSteps }) {
   const [activeStep, setActiveStep] = useState(0);
-  const steps = ["", ""];
-  // const navigate = useNavigate();
+  const loginType = "google";
+  const steps = loginType === "clearHead" ? ["", ""] : ["", "", ""];
+
   const handleStep = (step) => () => {
     setActiveStep(step);
   };
@@ -27,10 +27,36 @@ export default function CaseStepper({ setCreateCaseSteps }) {
   };
 
   const handleNext = () => {
-    if (activeStep === 0) {
-      setActiveStep(activeStep + 1);
+    if (loginType === "clearHead") {
+      //upload mca api
+      // if (activeStep === 0) {
+      // }
+
+      //add cases api
+      // if (activeStep === 1) {
+      // }
+
+      if (activeStep === 0) {
+        setActiveStep(activeStep + 1);
+      } else {
+        setCreateCaseSteps(2);
+      }
     } else {
-      setCreateCaseSteps(2);
+      //upload mca api
+      // if (activeStep === 0) {
+      // }
+
+      //upload bank statement api
+      // if (activeStep === 1) {
+      // }
+
+      //add cases api
+      // if (activeStep === 2) {
+      // }
+      setActiveStep(activeStep + 1);
+      if (activeStep === 2) {
+        setCreateCaseSteps(2);
+      }
     }
   };
 
@@ -46,7 +72,19 @@ export default function CaseStepper({ setCreateCaseSteps }) {
         <Typography
           sx={{ textAlign: "center", fontFamily: FONT_FAMILY, mt: "10px" }}
         >
-          Let Us Analyze Your Contracts
+          {loginType === "clearHead"
+            ? activeStep === 0
+              ? "Let Us Analyze Your Contracts"
+              : activeStep === 1
+              ? "Things We Know About You"
+              : null
+            : activeStep === 0
+            ? "Let Us Analyze Your Contracts"
+            : activeStep === 1
+            ? "Let Us Analyze Your Financials"
+            : activeStep === 2
+            ? "Things We Know About You"
+            : null}
         </Typography>
       </div>
 
@@ -96,14 +134,27 @@ export default function CaseStepper({ setCreateCaseSteps }) {
           );
         })}
       </Stepper>
-      {activeStep === 0 && <UploadMca />}
-      {activeStep === 1 && <CreditorsDetail />}
+      {loginType === "clearHead" ? (
+        activeStep === 0 ? (
+          <UploadFile type="mca" />
+        ) : activeStep === 1 ? (
+          <CreditorsDetail />
+        ) : null
+      ) : activeStep === 0 ? (
+        <UploadFile type="mca" />
+      ) : activeStep === 1 ? (
+        <UploadFile type="statements" />
+      ) : activeStep === 2 ? (
+        <CreditorsDetail />
+      ) : null}
 
-      <div
-        style={{
+      <Grid
+        sx={{
           display: "flex",
           width: "100%",
+          flexDirection: { xs: "column", md: "row" },
           justifyContent: "center",
+          alignItems: { xs: "center", md: "unset" },
           gap: "10px",
           position: "absolute",
           bottom: "12vh",
@@ -130,7 +181,7 @@ export default function CaseStepper({ setCreateCaseSteps }) {
           marginTop="1rem"
           height="2rem"
         />
-      </div>
+      </Grid>
     </div>
   );
 }
