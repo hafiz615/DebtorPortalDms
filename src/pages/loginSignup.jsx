@@ -1,0 +1,157 @@
+import * as React from "react";
+import { styled } from "@mui/material/styles";
+import Button from "@mui/material/Button";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { Colors } from "../config/default";
+import googleLogo from "../assets/Google.png";
+import clearheadLogo from "../assets/image 8.png";
+import { Typography } from "@mui/material";
+import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
+import { useNavigate } from "react-router-dom";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../firebase/firebase";
+
+const textStyling = { fontFamily: FONT_FAMILY, fontWeight: "700" };
+
+const StyledMenu = styled((props) => (
+  <Menu
+    elevation={0}
+    anchorOrigin={{
+      vertical: "bottom",
+      horizontal: "right",
+    }}
+    transformOrigin={{
+      vertical: "top",
+      horizontal: "right",
+    }}
+    {...props}
+  />
+))(({ theme }) => ({
+  "& .MuiPaper-root": {
+    borderRadius: 6,
+    marginTop: theme.spacing(1),
+    backgroundColor: Colors.LIGHT_BLUE,
+    padding: "10px",
+    textAlign: "center",
+    minWidth: 180,
+    color: "rgb(55, 65, 81)",
+    boxShadow:
+      "rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px",
+    "& .MuiMenu-list": {
+      padding: "4px 0",
+    },
+    "& .MuiMenuItem-root": {
+      "& .MuiSvgIcon-root": {
+        fontSize: 18,
+        color: theme.palette.text.secondary,
+        marginRight: theme.spacing(1.5),
+      },
+    },
+    ...theme.applyStyles("dark", {
+      color: theme.palette.grey[300],
+    }),
+  },
+}));
+
+export default function LoginSignup() {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const navigate = useNavigate();
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleMenuClick = () => {
+    setAnchorEl(null);
+    navigate("/clearHeadLogin");
+  };
+
+  const handleLogin = () => {
+    const provider = new GoogleAuthProvider();
+    signInWithPopup(auth, provider)?.then(async (res) => {
+      console.log(res);
+      navigate("/createCase");
+    });
+  };
+
+  return (
+    <div style={{ width: "100%", display: "flex", justifyContent: "flex-end" }}>
+      <Button
+        id="demo-customized-button"
+        aria-controls={open ? "demo-customized-menu" : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? "true" : undefined}
+        variant="contained"
+        disableElevation
+        onClick={handleClick}
+        endIcon={<KeyboardArrowDownIcon />}
+        sx={{
+          backgroundColor: Colors.PURPLE,
+          borderRadius: "10px",
+          height: "2.5rem",
+          padding: "1rem",
+          fontSize: fonts.LARGE,
+          textTransform: "none",
+          fontFamily: FONT_FAMILY,
+          mr: "1rem",
+          mt: "1rem",
+        }}
+      >
+        Sign In | Sign Up
+      </Button>
+      <StyledMenu
+        id="demo-customized-menu"
+        MenuListProps={{
+          "aria-labelledby": "demo-customized-button",
+        }}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+      >
+        <div style={{ width: "100%" }}>
+          <Typography sx={textStyling}>Continue with</Typography>
+          <MenuItem
+            sx={{
+              backgroundColor: Colors.WHITE,
+              mt: "10px",
+              p: "10px",
+              borderRadius: "10px",
+            }}
+            onClick={handleLogin}
+            disableRipple
+          >
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <div style={{ width: "40px" }}>
+                <img src={googleLogo} alt="google" />
+              </div>
+              <Typography sx={textStyling}>Sign in with google</Typography>
+            </div>
+          </MenuItem>
+          <MenuItem
+            sx={{
+              backgroundColor: Colors.WHITE,
+              mt: "10px",
+              p: "10px",
+              borderRadius: "10px",
+            }}
+            onClick={handleMenuClick}
+            disableRipple
+          >
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <div style={{ width: "40px" }}>
+                <img src={clearheadLogo} alt="google" />
+              </div>
+              <Typography sx={textStyling}>Sign in with Clearhead</Typography>
+            </div>
+          </MenuItem>
+        </div>
+      </StyledMenu>
+    </div>
+  );
+}

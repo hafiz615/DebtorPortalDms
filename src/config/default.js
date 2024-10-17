@@ -1,4 +1,18 @@
 export const Colors = {
   WHITE: "#FFFFFF",
+  PURPLE: "#7050EF",
+  DARK_PURPLE: "#573BC7",
+  GREEN: "#11AF22",
+  PRIMARY_TEXT: "#212529",
+  SECONDARY_TEXT: "##6D6D6D",
   SKY_BLUE: "#4986CE",
+  LIGHT_GRAY: "#e0e0e0",
+  ORANGE: "#EA6A47",
+  DARK_GREEN: "#166C08",
+  LIGHT_BROWN: "#D5850C",
+  LIGHT_BLUE: "#F8F9FA",
+  DIM_GRAY: "#D9D9D9",
+  DARK_GRAY: "#5F5F5F",
+  RED: "#E41D1D",
+  GRADIENT: "linear-gradient(135deg, #283593, #7b1fa2)",
 };
