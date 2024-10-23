@@ -37,7 +37,8 @@ export default function SummarizedRecommendation({
   settlementData,
 }) {
   const [rows, setRows] = useState([]);
-  const [showGraphs, setShowGraphs] = useState(false);
+  const [showProfitGraphs, setShowProfitGraphs] = useState(false);
+  const [showSalesGraphs, setShowSalesGraphs] = useState(false);
   const extraSmallScreen = useMediaQuery("(max-width:600px)");
 
   const plans = settlementData?.plans;
@@ -58,6 +59,14 @@ export default function SummarizedRecommendation({
     }
   }, [allCreditorsRecord]);
 
+  useEffect(() => {
+    if (showProfitGraphs) {
+      setShowProfitGraphs(false);
+    } else if (showSalesGraphs) {
+      setShowSalesGraphs(false);
+    }
+  }, [extraSmallScreen]);
+
   const selectPlan = (plan, share, percentage) => {
     setSelectedPlanInfo({
       plan: plan,
@@ -75,17 +84,27 @@ export default function SummarizedRecommendation({
         paddingBottom: "2rem",
       }}
     >
-      {showGraphs ? (
-        <Grid container spacing={2}>
+      {showProfitGraphs ? (
+        <Grid spacing={2}>
           <div
             style={{ display: "flex", justifyContent: "right", width: "100%" }}
           >
-            <IconButton onClick={() => setShowGraphs(false)}>
+            <IconButton onClick={() => setShowProfitGraphs(false)}>
+              <CloseOutlined />
+            </IconButton>
+          </div>
+          <Graphs salesData={yearlyProfitMargin} title="Profit Margin" />
+        </Grid>
+      ) : showSalesGraphs ? (
+        <Grid spacing={2}>
+          <div
+            style={{ display: "flex", justifyContent: "right", width: "100%" }}
+          >
+            <IconButton onClick={() => setShowSalesGraphs(false)}>
               <CloseOutlined />
             </IconButton>
           </div>
           <Graphs salesData={yearlySales} title="Sales" />
-          <Graphs salesData={yearlyProfitMargin} title="Profit Margin" />
         </Grid>
       ) : (
         <>
@@ -223,17 +242,30 @@ export default function SummarizedRecommendation({
               </Grid>
 
               {extraSmallScreen ? (
-                <TextButton
-                  buttonText="Show Graphs"
-                  backgroundColor={Colors.PURPLE}
-                  hoverColor={Colors.PURPLE}
-                  borderRadius="10px"
-                  marginTop="1rem"
-                  width="100%"
-                  height="2.5rem"
-                  padding="1.5rem 0rem"
-                  onClick={() => setShowGraphs(true)}
-                />
+                <>
+                  <TextButton
+                    buttonText="View Profit Graph"
+                    backgroundColor={Colors.PURPLE}
+                    hoverColor={Colors.PURPLE}
+                    borderRadius="10px"
+                    marginTop="1rem"
+                    width="100%"
+                    height="2.5rem"
+                    padding="1.5rem 0rem"
+                    onClick={() => setShowProfitGraphs(true)}
+                  />
+                  <TextButton
+                    buttonText="View Sales Graph"
+                    backgroundColor={Colors.PURPLE}
+                    hoverColor={Colors.PURPLE}
+                    borderRadius="10px"
+                    marginTop="1rem"
+                    width="100%"
+                    height="2.5rem"
+                    padding="1.5rem 0rem"
+                    onClick={() => setShowSalesGraphs(true)}
+                  />
+                </>
               ) : (
                 <>
                   <Typography sx={commonTextStyles}>Yearly Results</Typography>

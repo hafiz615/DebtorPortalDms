@@ -61,7 +61,7 @@ export default function UploadFile({ type, files, setFiles }) {
             cursor: "pointer",
             backgroundColor: Colors.LIGHT_BLUE,
             width: { xs: "100%", md: "50%" },
-            height: "30vh",
+            height: { xs: "50%", md: "30vh" },
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -103,7 +103,7 @@ export default function UploadFile({ type, files, setFiles }) {
             </Typography>
             <Grid
               sx={{
-                padding: "20px",
+                padding: { xs: "5px", md: "20px" },
                 height: "100%",
                 overflowY: "auto",
                 "&::-webkit-scrollbar": {

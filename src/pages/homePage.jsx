@@ -53,7 +53,6 @@ function HomePage() {
       ) : (
         <div className="dashboard">
           <Typography sx={commonTextStyles}>Home</Typography>
-
           <Grid
             sx={{
               display: "flex",
@@ -134,10 +133,7 @@ const SummaryItem = ({ title, value, color }) => (
     }}
   >
     <div className="summary-item">{title}</div>
-    <div
-      className="summary-item"
-      style={{ color, fontSize: "1.5rem", textAlign: "center" }}
-    >
+    <div className="summary-item" style={{ color, textAlign: "center" }}>
       {value}
     </div>
   </Grid>

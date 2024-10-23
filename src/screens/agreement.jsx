@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography, useMediaQuery } from "@mui/material";
 import { Colors } from "../config/default";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import CustomTextField from "../components/customField";
@@ -11,12 +11,13 @@ import { useSelector } from "react-redux";
 const Agreement = () => {
   const userInfo = useSelector((state) => state.user.user);
   const [email, setEmail] = useState(userInfo?.email || "");
+  const extraSmallScreen = useMediaQuery("(max-width:600px)");
   const navigate = useNavigate();
 
   const commonTextStyles = {
     textAlign: "center",
     fontFamily: FONT_FAMILY,
-    width: { xs: "90%", md: "40%" },
+    width: { xs: "90%", md: "50%" },
     fontSize: { xs: fonts.SMALL, md: fonts.LARGE },
     mt: "1rem",
   };
@@ -83,8 +84,8 @@ const Agreement = () => {
 
           <Box
             sx={{
-              width: { xs: "90%", md: "50%" },
-              height: { xs: "30vh", md: "40vh" },
+              width: { xs: "90%", md: "45%" },
+              height: { xs: "30vh", md: "35vh" },
               borderRadius: "8px",
               overflow: "hidden",
               border: "1px solid #ddd",
@@ -107,7 +108,14 @@ const Agreement = () => {
             Please sign the agreement to proceed
           </Typography>
 
-          <Box sx={{ display: "flex", gap: 1, mt: "10px" }}>
+          <Box
+            sx={{
+              display: "flex",
+              gap: { xs: 0, md: 1 },
+              mt: "10px",
+              flexDirection: { xs: "column", md: "row" },
+            }}
+          >
             <CustomTextField
               placeholder="Email"
               value={email}
@@ -119,7 +127,7 @@ const Agreement = () => {
               backgroundColor={Colors.PURPLE}
               hoverColor={Colors.PURPLE}
               borderRadius="6px"
-              width="4rem"
+              width={extraSmallScreen ? "100%" : "4rem"}
               height="2rem"
               fontColor={Colors.WHITE}
               onClick={handleSend}
