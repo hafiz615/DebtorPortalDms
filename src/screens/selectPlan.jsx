@@ -1,7 +1,14 @@
 import React, { useState } from "react";
-import { Card, CardContent, Grid, Typography } from "@mui/material";
+import {
+  Card,
+  CardContent,
+  Grid,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 import {
   CustomerServiceMessage,
+  CustomerServiceMessageShort,
   FONT_FAMILY,
 } from "../constants/appConstatnts";
 import { Colors } from "../config/default";
@@ -40,6 +47,7 @@ const cardsData = [
 
 export default function SelectPlan({ selectedPlanInfo, settlementData }) {
   const [selectedValue, setSelectedValue] = useState("lumpSum");
+  const smallScreen = useMediaQuery("(max-width:600px)");
   const navigate = useNavigate();
 
   return (
@@ -155,7 +163,7 @@ export default function SelectPlan({ selectedPlanInfo, settlementData }) {
             ))}
           </Grid>
           <Typography sx={commonTextStyles}>
-            {CustomerServiceMessage}
+            {smallScreen ? CustomerServiceMessageShort : CustomerServiceMessage}
           </Typography>
           <div
             style={{

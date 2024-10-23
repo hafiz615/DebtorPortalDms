@@ -21,7 +21,6 @@ const Summary = () => {
     const res = await GetSettlementRanges();
     if (res?.status === 200) {
       setLoading(false);
-      console.log(res?.data?.data);
       setSettlementData(res?.data?.data);
     }
   };

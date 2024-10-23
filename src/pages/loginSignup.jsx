@@ -6,11 +6,16 @@ import MenuItem from "@mui/material/MenuItem";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Colors } from "../config/default";
 import googleLogo from "../assets/Google.png";
+import facebookLogo from "../assets/facebook.png";
 import clearheadLogo from "../assets/Icon _ White.png";
 import { Typography } from "@mui/material";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import { useNavigate } from "react-router-dom";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import {
+  FacebookAuthProvider,
+  GoogleAuthProvider,
+  signInWithPopup,
+} from "firebase/auth";
 import { auth } from "../firebase/firebase";
 import { SignIn } from "../services/services";
 import { useToast } from "../toaster/toastContext";
@@ -65,6 +70,8 @@ export default function LoginSignup() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const dispatch = useDispatch();
+  const googleProvider = new GoogleAuthProvider();
+  const facebookProvider = new FacebookAuthProvider();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -79,16 +86,38 @@ export default function LoginSignup() {
   // };
 
   const handleLogin = async () => {
-    const provider = new GoogleAuthProvider();
-
     try {
-      const res = await signInWithPopup(auth, provider);
+      const res = await signInWithPopup(auth, googleProvider);
       if (res) {
         const payload = {
           name: res?.user?.displayName,
           email: res?.user?.email,
           phone: res?.user?.phoneNumber || "",
           platform: "Google",
+        };
+        const response = await SignIn(payload);
+        if (response?.status === 201) {
+          dispatch(setUser(response?.data?.data?.user));
+          localStorage.setItem("token", response?.data?.data?.token);
+          navigate("/createCase");
+          showToast("Logged In Successfully", "success");
+        } else {
+          const errorMessage = response?.response?.data?.message;
+          showToast(errorMessage, "error");
+        }
+      }
+    } catch (error) {}
+  };
+
+  const handleFacebookLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, facebookProvider);
+      if (result) {
+        const payload = {
+          name: result?.user?.displayName,
+          email: result?.user?.email,
+          phone: result?.user?.phoneNumber || "",
+          platform: "Facebook",
         };
         const response = await SignIn(payload);
         if (response?.status === 201) {
@@ -171,12 +200,34 @@ export default function LoginSignup() {
               p: "10px",
               borderRadius: "10px",
             }}
+            onClick={handleFacebookLogin}
+            disableRipple
+          >
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <div style={{ width: "40px" }}>
+                <img src={facebookLogo} alt="Facebook" />
+              </div>
+              <Typography sx={textStyling}>Sign in with Facebook</Typography>
+            </div>
+          </MenuItem>
+          <MenuItem
+            sx={{
+              backgroundColor: Colors.WHITE,
+              mt: "10px",
+              p: "10px",
+              borderRadius: "10px",
+            }}
             // onClick={handleMenuClick}
             disableRipple
           >
             <div style={{ display: "flex", alignItems: "center" }}>
               <div style={{ width: "40px" }}>
-                <img src={clearheadLogo} alt="google" height={20} width={20} />
+                <img
+                  src={clearheadLogo}
+                  alt="ClearHead"
+                  height={20}
+                  width={20}
+                />
               </div>
               <Typography sx={textStyling}>Sign in with Clearhead</Typography>
             </div>

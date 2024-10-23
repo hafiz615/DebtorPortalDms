@@ -197,9 +197,7 @@ export default function CaseStepper({ setCreateCaseSteps }) {
         sx={{
           display: "flex",
           width: "100%",
-          flexDirection: { xs: "column", md: "row" },
           justifyContent: "center",
-          alignItems: { xs: "center", md: "unset" },
           gap: "10px",
           position: "absolute",
           bottom: "12vh",

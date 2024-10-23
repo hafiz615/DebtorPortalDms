@@ -36,18 +36,12 @@ const prepareSalesData = (salesData) => {
   }));
 };
 
-export default function Graphs({ landscape, salesData, title }) {
+export default function Graphs({ salesData, title }) {
   const formattedSalesData = prepareSalesData(salesData);
 
   return (
-    <Grid
-      item
-      xs={12}
-      sx={{
-        transform: landscape ? "rotate(90deg)" : "unset",
-      }}
-    >
-      <Paper style={{ padding: 20 }}>
+    <Grid item xs={12}>
+      <Paper sx={{ padding: { xs: "10px", sm: 20 } }}>
         <Typography
           sx={{
             textAlign: "left",
