@@ -12,22 +12,49 @@ export const SignIn = async (payload) => {
   }
 };
 
-// export const CreateUser = async (payload) => {
-//     try {
-//       return await axios.post(
-//         BASE_URL + "/v1/user/createUser",
-//         payload,
-//         setHeaders()
-//       );
-//     } catch (error) {
-//       return error;
-//     }
-//   };
+export const UploadMcaAndStatements = async (payload) => {
+  try {
+    return await axios.post(
+      BASE_URL + "/v1/debtor/getMcaAndFinancials",
+      payload,
+      setHeaders()
+    );
+  } catch (error) {
+    return error;
+  }
+};
 
-export const GetDebtorSummery = async (id) => {
+export const GetDebtorSummery = async () => {
   try {
     return await axios.get(
-      BASE_URL + `/v1/debtor/getDebtorSummery/${id}`,
+      BASE_URL + `/v1/debtor/getDebtorSummery`,
+      setHeaders()
+    );
+  } catch (error) {
+    return error;
+  }
+};
+
+export const UploadFiles = async (data) => {
+  const formData = new FormData();
+  for (let i = 0; i < data.length; i++) {
+    formData.append("files", data[i].file || data[i]);
+  }
+  try {
+    return await axios.post(
+      BASE_URL + "/v1/upload/files",
+      formData,
+      setHeaders()
+    );
+  } catch (error) {
+    return error;
+  }
+};
+
+export const GetSettlementRanges = async () => {
+  try {
+    return await axios.get(
+      BASE_URL + `/v1/debtor/analyzeAndGetSettlementRanges`,
       setHeaders()
     );
   } catch (error) {

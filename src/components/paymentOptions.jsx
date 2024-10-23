@@ -2,7 +2,7 @@ import React from "react";
 import { RadioGroup, FormControlLabel, Radio, Grid } from "@mui/material";
 import { Colors } from "../config/default";
 
-const PaymentOptions = ({ selectedValue, setSelectedValue }) => {
+const PaymentOptions = ({ commissions, selectedValue, setSelectedValue }) => {
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
@@ -24,7 +24,7 @@ const PaymentOptions = ({ selectedValue, setSelectedValue }) => {
             label="Lump Sum"
             sx={{ color: "#000", fontWeight: "500" }}
           />
-          <span>$1,300.00</span>
+          <span>${commissions?.lumpSum}</span>
         </Grid>
 
         <Grid item container alignItems="center" justifyContent="space-between">
@@ -41,7 +41,7 @@ const PaymentOptions = ({ selectedValue, setSelectedValue }) => {
             label="4 Weeks"
             sx={{ color: "#000", fontWeight: "500" }}
           />
-          <span>$1,800.00</span>
+          <span>${commissions?.["4Week"]}</span>
         </Grid>
 
         <Grid item container alignItems="center" justifyContent="space-between">
@@ -58,7 +58,7 @@ const PaymentOptions = ({ selectedValue, setSelectedValue }) => {
             label="12 Weeks"
             sx={{ color: "#000", fontWeight: "500" }}
           />
-          <span>$2,300.00</span>
+          <span>${commissions?.["4month"]}</span>
         </Grid>
       </Grid>
     </RadioGroup>

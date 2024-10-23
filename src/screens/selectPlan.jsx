@@ -7,6 +7,7 @@ import {
 import { Colors } from "../config/default";
 import TextButton from "../components/textButton";
 import PaymentOptions from "../components/paymentOptions";
+import { useNavigate } from "react-router-dom";
 
 const typographyStyling = {
   fontFamily: "Nunito",
@@ -37,8 +38,9 @@ const cardsData = [
   { name: "Weeks To Be Free", value: "12" },
 ];
 
-export default function SelectPlan({ setCreateCaseSteps }) {
+export default function SelectPlan({ selectedPlanInfo, settlementData }) {
   const [selectedValue, setSelectedValue] = useState("lumpSum");
+  const navigate = useNavigate();
 
   return (
     <div
@@ -87,10 +89,14 @@ export default function SelectPlan({ setCreateCaseSteps }) {
                       fontFamily: FONT_FAMILY,
                     }}
                   >
-                    Plan 1
+                    {selectedPlanInfo?.plan}
                   </Typography>
-                  <Typography sx={textStyling}>Percentage Share</Typography>
-                  <Typography sx={typographyStyling}>20%</Typography>
+                  <Typography sx={textStyling}>
+                    {selectedPlanInfo?.share}
+                  </Typography>
+                  <Typography sx={typographyStyling}>
+                    {selectedPlanInfo?.percentage}
+                  </Typography>
                   <TextButton
                     buttonText="PLAN SELECTED"
                     backgroundColor={Colors.WHITE}
@@ -159,6 +165,7 @@ export default function SelectPlan({ setCreateCaseSteps }) {
           >
             <Grid sx={{ width: { xs: "100%", md: "30%" } }}>
               <PaymentOptions
+                commissions={settlementData?.commissionPlan}
                 selectedValue={selectedValue}
                 setSelectedValue={setSelectedValue}
               />
@@ -175,7 +182,7 @@ export default function SelectPlan({ setCreateCaseSteps }) {
               height="2.5rem"
               padding="1.5rem 0rem"
               fontColor={Colors.WHITE}
-              onClick={() => setCreateCaseSteps(4)}
+              onClick={() => navigate("/agreement")}
             />
           </div>
         </Grid>
