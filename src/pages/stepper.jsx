@@ -8,15 +8,22 @@ import { Colors } from "../config/default";
 import TextButton from "../components/textButton";
 import CreditorsDetail from "../screens/creditorsDetail";
 import UploadFile from "../components/uploadFile";
+import { UploadFiles, UploadMcaAndStatements } from "../services/services";
+import { useToast } from "../toaster/toastContext";
+import { useNavigate } from "react-router-dom";
 
 export default function CaseStepper({ setCreateCaseSteps }) {
   const [activeStep, setActiveStep] = useState(0);
+  const [mcaFiles, setMcaFiles] = useState([]);
+  const [mcaSignedUrl, setMcaSignedUrl] = useState([]);
+  const [statementFiles, setStatementFiles] = useState([]);
+  const [creditors, setCreditors] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+
   const loginType = "google";
   const steps = loginType === "clearHead" ? ["", ""] : ["", "", ""];
-
-  const handleStep = (step) => () => {
-    setActiveStep(step);
-  };
 
   const handleBack = () => {
     if (activeStep > 0) {
@@ -26,15 +33,23 @@ export default function CaseStepper({ setCreateCaseSteps }) {
     }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (loginType === "clearHead") {
-      //upload mca api
-      // if (activeStep === 0) {
-      // }
-
-      //add cases api
-      // if (activeStep === 1) {
-      // }
+      if (activeStep === 0) {
+        const resMca = await UploadFiles(mcaFiles);
+        if (resMca?.status === 200) {
+          const payload = {
+            mca: resMca?.data?.data,
+          };
+          const res = await UploadMcaAndStatements(payload);
+          if (res?.status === 200) {
+            setActiveStep(activeStep + 1);
+          }
+        }
+      }
+      if (activeStep === 1) {
+        navigate("/summary");
+      }
 
       if (activeStep === 0) {
         setActiveStep(activeStep + 1);
@@ -42,23 +57,49 @@ export default function CaseStepper({ setCreateCaseSteps }) {
         setCreateCaseSteps(2);
       }
     } else {
-      //upload mca api
-      // if (activeStep === 0) {
-      // }
-
-      //upload bank statement api
-      // if (activeStep === 1) {
-      // }
-
-      //add cases api
-      // if (activeStep === 2) {
-      // }
-      setActiveStep(activeStep + 1);
+      if (activeStep === 0) {
+        setActiveStep(activeStep + 1);
+        const resMca = await UploadFiles(mcaFiles);
+        if (resMca?.status === 200) {
+          setMcaSignedUrl(resMca?.data?.data);
+        }
+      }
+      if (activeStep === 1) {
+        setLoading(true);
+        const resStatement = await UploadFiles(statementFiles);
+        if (resStatement?.status === 200) {
+          const payload = {
+            mca: mcaSignedUrl || [],
+            bankStatements: resStatement?.data?.data || [],
+          };
+          const res = await UploadMcaAndStatements(payload);
+          if (res?.status === 200) {
+            setCreditors(res?.data?.data);
+            setLoading(false);
+            setActiveStep(activeStep + 1);
+            showToast(res?.data?.message, "success");
+          } else {
+            setLoading(false);
+            showToast(res?.response?.data?.message, "error");
+          }
+        }
+      }
       if (activeStep === 2) {
-        setCreateCaseSteps(2);
+        navigate("/summary");
       }
     }
   };
+
+  const disabledStepper =
+    loginType === "clearHead"
+      ? activeStep === 0
+        ? mcaFiles?.length === 0
+        : false
+      : activeStep === 0
+      ? mcaFiles?.length === 0
+      : activeStep === 1
+      ? statementFiles?.length === 0
+      : false;
 
   return (
     <div
@@ -124,9 +165,9 @@ export default function CaseStepper({ setCreateCaseSteps }) {
                     },
                   },
                 }}
-                onClick={() => {
-                  handleStep(index)();
-                }}
+                // onClick={() => {
+                //   handleStep(index)();
+                // }}
               >
                 {label}
               </StepLabel>
@@ -136,16 +177,20 @@ export default function CaseStepper({ setCreateCaseSteps }) {
       </Stepper>
       {loginType === "clearHead" ? (
         activeStep === 0 ? (
-          <UploadFile type="mca" />
+          <UploadFile type="mca" files={mcaFiles} setFiles={setMcaFiles} />
         ) : activeStep === 1 ? (
-          <CreditorsDetail />
+          <CreditorsDetail creditors={creditors} setCreditors={setCreditors} />
         ) : null
       ) : activeStep === 0 ? (
-        <UploadFile type="mca" />
+        <UploadFile type="mca" files={mcaFiles} setFiles={setMcaFiles} />
       ) : activeStep === 1 ? (
-        <UploadFile type="statements" />
+        <UploadFile
+          type="statements"
+          files={statementFiles}
+          setFiles={setStatementFiles}
+        />
       ) : activeStep === 2 ? (
-        <CreditorsDetail />
+        <CreditorsDetail creditors={creditors} setCreditors={setCreditors} />
       ) : null}
 
       <Grid
@@ -162,22 +207,30 @@ export default function CaseStepper({ setCreateCaseSteps }) {
           right: 0,
         }}
       >
+        {activeStep !== 2 && (
+          <TextButton
+            disabled={loading}
+            buttonText="Back"
+            width="8rem"
+            backgroundColor={Colors.DIM_GRAY}
+            hoverColor={Colors.DIM_GRAY}
+            fontColor={Colors.DARK_GRAY}
+            onClick={handleBack}
+            marginTop="1rem"
+            height="2rem"
+          />
+        )}
+
         <TextButton
-          buttonText="Back"
-          width="8rem"
-          backgroundColor={Colors.DIM_GRAY}
-          hoverColor={Colors.DIM_GRAY}
-          fontColor={Colors.DARK_GRAY}
-          onClick={handleBack}
-          marginTop="1rem"
-          height="2rem"
-        />
-        <TextButton
-          buttonText="Next"
-          width="8rem"
+          disabled={disabledStepper || loading}
+          buttonText={
+            activeStep === 2 ? "Analyze and get Settlement Ranges" : "Next"
+          }
+          width={activeStep === 2 ? "20rem" : "8rem"}
           backgroundColor={Colors.PURPLE}
           hoverColor={Colors.PURPLE}
           onClick={handleNext}
+          loading={loading}
           marginTop="1rem"
           height="2rem"
         />

@@ -1,23 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import CustomTextField from "../components/customField";
 import { Colors } from "../config/default";
 import { Grid, Typography } from "@mui/material";
 import { FONT_FAMILY } from "../constants/appConstatnts";
 
-const creditorsData = [
-  {
-    id: 1,
-    paybackAmount: "17,000.00",
-    balance: "5,000",
-    currentPayment: "1,000",
-    paymentInterval: "Daily",
-    apr: "55%",
-  },
-];
-
-const CreditorsDetail = () => {
-  const [creditors, setCreditors] = useState(creditorsData);
-
+const CreditorsDetail = ({ creditors, setCreditors }) => {
   const handleInputChange = (index, field, value) => {
     const updatedCreditors = creditors.map((creditor, i) =>
       i === index ? { ...creditor, [field]: value } : creditor
@@ -85,7 +72,7 @@ const CreditorsDetail = () => {
             <Typography
               sx={{ fontFamily: FONT_FAMILY, fontWeight: "700", mb: "10px" }}
             >
-              Creditor {index + 1}
+              {creditor?.creditorName}
             </Typography>
           </div>
           <Grid
@@ -96,29 +83,37 @@ const CreditorsDetail = () => {
             }}
           >
             <CustomTextField
+              readOnly={true}
               label="Payback Amount"
-              value={creditor.paybackAmount}
+              value={
+                creditor?.paybackAmount > 0
+                  ? `$${creditor?.paybackAmount}`
+                  : "-"
+              }
               onChange={(e) =>
                 handleInputChange(index, "paybackAmount", e.target.value)
               }
             />
             <CustomTextField
+              readOnly={true}
               label="Balance"
-              value={creditor.balance}
+              value={creditor?.balance > 0 ? `$${creditor?.balance}` : "-"}
               onChange={(e) =>
                 handleInputChange(index, "balance", e.target.value)
               }
             />
             <CustomTextField
+              readOnly={true}
               label="Current Payment"
-              value={creditor.currentPayment}
+              value={creditor?.currentPayment ? creditor?.currentPayment : "-"}
               onChange={(e) =>
                 handleInputChange(index, "currentPayment", e.target.value)
               }
             />
             <CustomTextField
+              readOnly={true}
               label="APR"
-              value={creditor.apr}
+              value={creditor?.apr ? creditor?.apr : "-"}
               onChange={(e) => handleInputChange(index, "apr", e.target.value)}
             />
           </Grid>

@@ -14,9 +14,39 @@ import {
 import { Colors } from "../config/default";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 
-export default function Graphs({ salesData, title }) {
+const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+const prepareSalesData = (salesData) => {
+  return salesData?.map((sales, index) => ({
+    month: months[index],
+    sales,
+  }));
+};
+
+export default function Graphs({ landscape, salesData, title }) {
+  const formattedSalesData = prepareSalesData(salesData);
+
   return (
-    <Grid item xs={12}>
+    <Grid
+      item
+      xs={12}
+      sx={{
+        transform: landscape ? "rotate(90deg)" : "unset",
+      }}
+    >
       <Paper style={{ padding: 20 }}>
         <Typography
           sx={{
@@ -31,13 +61,12 @@ export default function Graphs({ salesData, title }) {
           {title}
         </Typography>
         <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={salesData}>
+          <LineChart data={formattedSalesData}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="month" />
             <YAxis />
             <Tooltip />
             <Legend />
-
             <Area
               type="monotone"
               dataKey="sales"

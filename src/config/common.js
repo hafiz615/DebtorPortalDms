@@ -15,3 +15,15 @@ export const formatDate = (isoDate) => {
   const options = { month: "short", day: "2-digit", year: "numeric" };
   return date.toLocaleDateString("en-US", options);
 };
+
+export const transformResponse = (fileArray) => {
+  return fileArray.map((file) => {
+    const key = file.path;
+    const originalFileName = key.split("-")[0] + ".pdf";
+
+    return {
+      key,
+      originalFileName,
+    };
+  });
+};

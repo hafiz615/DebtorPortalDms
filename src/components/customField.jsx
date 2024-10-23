@@ -1,7 +1,14 @@
 import React from "react";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 
-const CustomTextField = ({ label, value, onChange, suffix, placeholder }) => {
+const CustomTextField = ({
+  label,
+  value,
+  onChange,
+  suffix,
+  placeholder,
+  readOnly,
+}) => {
   return (
     <div style={{ marginBottom: "16px" }}>
       <div
@@ -34,6 +41,7 @@ const CustomTextField = ({ label, value, onChange, suffix, placeholder }) => {
       >
         <input
           type="text"
+          readOnly={readOnly}
           placeholder={placeholder}
           value={value}
           onChange={onChange}

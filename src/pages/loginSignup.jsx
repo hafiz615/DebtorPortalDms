@@ -63,7 +63,7 @@ export default function LoginSignup() {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const navigate = useNavigate();
-  const showToast = useToast();
+  const { showToast } = useToast();
   const dispatch = useDispatch();
 
   const handleClick = (event) => {
@@ -73,10 +73,10 @@ export default function LoginSignup() {
     setAnchorEl(null);
   };
 
-  const handleMenuClick = () => {
-    setAnchorEl(null);
-    navigate("/clearHeadLogin");
-  };
+  // const handleMenuClick = () => {
+  //   setAnchorEl(null);
+  //   navigate("/clearHeadLogin");
+  // };
 
   const handleLogin = async () => {
     const provider = new GoogleAuthProvider();
@@ -95,6 +95,7 @@ export default function LoginSignup() {
           dispatch(setUser(response?.data?.data?.user));
           localStorage.setItem("token", response?.data?.data?.token);
           navigate("/createCase");
+          showToast("Logged In Successfully", "success");
         } else {
           const errorMessage = response?.response?.data?.message;
           showToast(errorMessage, "error");
@@ -104,7 +105,18 @@ export default function LoginSignup() {
   };
 
   return (
-    <div style={{ width: "100%", display: "flex", justifyContent: "flex-end" }}>
+    <div
+      style={{
+        backgroundImage: `url(${require("../assets/websiteBackground.png")})`,
+        width: "100%",
+        height: "100vh",
+        display: "flex",
+        justifyContent: "flex-end",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
       <Button
         variant="contained"
         disableElevation
@@ -159,7 +171,7 @@ export default function LoginSignup() {
               p: "10px",
               borderRadius: "10px",
             }}
-            onClick={handleMenuClick}
+            // onClick={handleMenuClick}
             disableRipple
           >
             <div style={{ display: "flex", alignItems: "center" }}>

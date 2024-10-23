@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useDropzone } from "react-dropzone";
 import { Grid, IconButton, Typography } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -6,9 +6,7 @@ import { Colors } from "../config/default";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import UploadIcon from "../assets/Upload icon.png";
 
-export default function UploadFile({ type }) {
-  const [files, setFiles] = useState([]);
-
+export default function UploadFile({ type, files, setFiles }) {
   const onDrop = (acceptedFiles) => {
     const pdfFiles = acceptedFiles?.filter(
       (file) => file?.type === "application/pdf"

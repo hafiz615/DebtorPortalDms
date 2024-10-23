@@ -5,19 +5,11 @@ import TextButton from "../components/textButton";
 import Introduction from "./introduction";
 import { useNavigate } from "react-router-dom";
 import CaseStepper from "./stepper";
-import Summary from "./summary";
-import SelectPlan from "../screens/selectPlan";
-import Agreement from "../screens/agreement";
 import { Grid } from "@mui/material";
-import { useSelector } from "react-redux";
-// import { useSelector } from "react-redux";
 
 export default function CreateCaseSteps() {
   const [createCaseSteps, setCreateCaseSteps] = useState(0);
-  const userInfo = useSelector((state) => state.user.user);
   const navigate = useNavigate();
-
-  console.log(userInfo);
 
   const handleBack = () => {
     if (createCaseSteps > 0) {
@@ -77,13 +69,6 @@ export default function CreateCaseSteps() {
         {createCaseSteps === 1 && (
           <CaseStepper setCreateCaseSteps={setCreateCaseSteps} />
         )}
-        {createCaseSteps === 2 && (
-          <Summary setCreateCaseSteps={setCreateCaseSteps} />
-        )}
-        {createCaseSteps === 3 && (
-          <SelectPlan setCreateCaseSteps={setCreateCaseSteps} />
-        )}
-        {createCaseSteps === 4 && <Agreement />}
 
         {createCaseSteps === 0 && (
           <Grid

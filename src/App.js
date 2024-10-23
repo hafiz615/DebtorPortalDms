@@ -8,6 +8,8 @@ import Faq from "./pages/faq";
 import HowToUse from "./pages/howToUse";
 import ContactSupport from "./pages/contactSupport";
 import ContactExpert from "./pages/contactExpert";
+import Summary from "./pages/summary";
+import Agreement from "./screens/agreement";
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
       <Route path="/contact" element={<ContactExpert />} />
       <Route path="/clearHeadLogin" element={<ClearHeadLogin />} />
       <Route path="/createCase" element={<CreateCaseSteps />} />
+      <Route path="/summary" element={<Summary />} />
+      <Route path="/agreement" element={<Agreement />} />
     </Routes>
   );
 }
