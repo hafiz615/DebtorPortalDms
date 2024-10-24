@@ -5,11 +5,12 @@ import TextButton from "../components/textButton";
 import Introduction from "./introduction";
 import { useNavigate } from "react-router-dom";
 import CaseStepper from "./stepper";
-import { Grid } from "@mui/material";
+import { Grid, useMediaQuery } from "@mui/material";
 
 export default function CreateCaseSteps() {
   const [createCaseSteps, setCreateCaseSteps] = useState(0);
   const navigate = useNavigate();
+  const extraSmallScreen = useMediaQuery("(max-width:600px)");
 
   const handleBack = () => {
     if (createCaseSteps > 0) {
@@ -48,8 +49,8 @@ export default function CreateCaseSteps() {
     >
       <div
         style={{
-          width: "85%",
-          height: "85%",
+          width: extraSmallScreen ? "95%" : "85%",
+          height: extraSmallScreen ? "95%" : "85%",
           backgroundColor: Colors.WHITE,
           borderRadius: "10px",
         }}
@@ -78,7 +79,7 @@ export default function CreateCaseSteps() {
               justifyContent: "center",
               gap: "10px",
               position: "absolute",
-              bottom: "12vh",
+              bottom: extraSmallScreen ? "5vh" : "12vh",
               left: 0,
               right: 0,
             }}

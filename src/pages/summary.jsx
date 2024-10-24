@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { CircularProgress, Grid } from "@mui/material";
+import { CircularProgress, Grid, useMediaQuery } from "@mui/material";
 
 import AppLogo from "../assets/appLogo.png";
 import { Colors } from "../config/default";
@@ -15,6 +15,7 @@ const Summary = () => {
     share: "",
     percentage: "",
   });
+  const extraSmallScreen = useMediaQuery("(max-width:600px)");
 
   const getSettlementRanges = async () => {
     setLoading(true);
@@ -56,8 +57,8 @@ const Summary = () => {
     >
       <div
         style={{
-          width: "85%",
-          height: "85%",
+          width: extraSmallScreen ? "95%" : "85%",
+          height: extraSmallScreen ? "95%" : "85%",
           backgroundColor: Colors.WHITE,
           borderRadius: "10px",
         }}

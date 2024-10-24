@@ -53,8 +53,8 @@ const Agreement = () => {
     >
       <div
         style={{
-          width: "85%",
-          height: "85%",
+          width: extraSmallScreen ? "95%" : "85%",
+          height: extraSmallScreen ? "95%" : "85%",
           backgroundColor: Colors.WHITE,
           borderRadius: "10px",
         }}

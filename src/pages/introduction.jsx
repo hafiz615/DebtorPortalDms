@@ -65,7 +65,12 @@ export default function Introduction() {
           }}
         >
           <Typography
-            sx={{ fontFamily: FONT_FAMILY, mb: "1rem", fontWeight: "700" }}
+            sx={{
+              fontFamily: FONT_FAMILY,
+              mt: { xs: "10px", sm: "0px" },
+              mb: "1rem",
+              fontWeight: "700",
+            }}
           >
             What you get out of these 3 steps
           </Typography>
@@ -74,14 +79,21 @@ export default function Introduction() {
               <Avatar
                 style={{
                   backgroundColor: Colors.PURPLE,
-                  fontSize: fonts.MEDIUM,
+                  fontSize: { xs: fonts.SMALL, sm: fonts.MEDIUM },
                   marginRight: "16px",
                   fontFamily: FONT_FAMILY,
                 }}
               >
                 {index + 1}
               </Avatar>
-              <Typography sx={{ fontFamily: FONT_FAMILY }}>{item}</Typography>
+              <Typography
+                sx={{
+                  fontFamily: FONT_FAMILY,
+                  fontSize: { xs: fonts.SMALL, sm: fonts.LARGE },
+                }}
+              >
+                {item}
+              </Typography>
             </Box>
           ))}
         </Grid>
