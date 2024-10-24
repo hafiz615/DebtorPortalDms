@@ -41,7 +41,7 @@ export default function Graphs({ salesData, title }) {
 
   return (
     <Grid item xs={12}>
-      <Paper sx={{ padding: { xs: "10px", sm: 20 } }}>
+      <Paper sx={{ padding: { xs: "10px", sm: "20px" } }}>
         <Typography
           sx={{
             textAlign: "left",

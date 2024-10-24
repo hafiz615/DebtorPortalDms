@@ -1,4 +1,4 @@
-import { Grid, Typography } from "@mui/material";
+import { Grid, Typography, useMediaQuery } from "@mui/material";
 import React, { useState } from "react";
 import { FONT_FAMILY, fonts } from "../constants/appConstatnts";
 import Stepper from "@mui/material/Stepper";
@@ -21,6 +21,7 @@ export default function CaseStepper({ setCreateCaseSteps }) {
   const [loading, setLoading] = useState(false);
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const extraSmallScreen = useMediaQuery("(max-width:600px)");
 
   const loginType = "google";
   const steps = loginType === "clearHead" ? ["", ""] : ["", "", ""];
@@ -200,7 +201,7 @@ export default function CaseStepper({ setCreateCaseSteps }) {
           justifyContent: "center",
           gap: "10px",
           position: "absolute",
-          bottom: "12vh",
+          bottom: extraSmallScreen ? "5vh" : "12vh",
           left: 0,
           right: 0,
         }}

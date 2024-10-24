@@ -158,7 +158,7 @@ export default function SummarizedRecommendation({
                     selectPlan(
                       "Plan 1",
                       "Percentage Share",
-                      plans?.percentageShare
+                      `${plans?.percentageShare}%`
                     )
                   }
                 />
@@ -168,7 +168,7 @@ export default function SummarizedRecommendation({
                   value={`$${plans?.maximum}`}
                   expandKey="plan2"
                   onSelect={() =>
-                    selectPlan("Plan 2", "Maximum", plans?.maximum)
+                    selectPlan("Plan 2", "Maximum", `$${plans?.maximum}`)
                   }
                 />
                 <PlanCard
@@ -177,7 +177,11 @@ export default function SummarizedRecommendation({
                   value={`$${plans?.weeklyPayment}`}
                   expandKey="plan3"
                   onSelect={() =>
-                    selectPlan("Plan 3", "Weekly Payment", plans?.weeklyPayment)
+                    selectPlan(
+                      "Plan 3",
+                      "Weekly Payment",
+                      `$${plans?.weeklyPayment}`
+                    )
                   }
                 />
               </Grid>
