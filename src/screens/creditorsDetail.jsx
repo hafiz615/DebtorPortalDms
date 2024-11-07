@@ -6,7 +6,7 @@ import { FONT_FAMILY } from "../constants/appConstatnts";
 
 const CreditorsDetail = ({ creditors, setCreditors }) => {
   const handleInputChange = (index, field, value) => {
-    const updatedCreditors = creditors.map((creditor, i) =>
+    const updatedCreditors = creditors?.map((creditor, i) =>
       i === index ? { ...creditor, [field]: value } : creditor
     );
     setCreditors(updatedCreditors);

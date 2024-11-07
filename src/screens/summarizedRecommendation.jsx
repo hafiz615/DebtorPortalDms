@@ -67,11 +67,12 @@ export default function SummarizedRecommendation({
     }
   }, [extraSmallScreen]);
 
-  const selectPlan = (plan, share, percentage) => {
+  const selectPlan = (plan, share, percentage, benefits) => {
     setSelectedPlanInfo({
       plan: plan,
       share: share,
       percentage: percentage,
+      benefits: benefits,
     });
   };
 
@@ -152,35 +153,52 @@ export default function SummarizedRecommendation({
                 <PlanCard
                   planTitle="Plan 1"
                   label="Percentage Share"
-                  value={`${plans?.percentageShare}%`}
+                  benefits={settlementData?.benefits?.percentageShare}
+                  value={
+                    plans?.percentageShare ? `${plans?.percentageShare}%` : "-"
+                  }
+                  disabled={!plans?.percentageShare}
                   expandKey="plan1"
                   onSelect={() =>
                     selectPlan(
                       "Plan 1",
                       "Percentage Share",
-                      `${plans?.percentageShare}%`
+                      `${plans?.percentageShare}%`,
+                      settlementData?.benefits?.percentageShare
                     )
                   }
                 />
                 <PlanCard
                   planTitle="Plan 2"
                   label="Maximum"
-                  value={`$${plans?.maximum}`}
+                  benefits={settlementData?.benefits?.maximum}
+                  value={plans?.maximum ? `$${plans?.maximum}` : "-"}
+                  disabled={!plans?.maximum}
                   expandKey="plan2"
                   onSelect={() =>
-                    selectPlan("Plan 2", "Maximum", `$${plans?.maximum}`)
+                    selectPlan(
+                      "Plan 2",
+                      "Maximum",
+                      `$${plans?.maximum}`,
+                      settlementData?.benefits?.maximum
+                    )
                   }
                 />
                 <PlanCard
                   planTitle="Plan 3"
                   label="Weekly Payment"
-                  value={`$${plans?.weeklyPayment}`}
+                  benefits={settlementData?.benefits?.weeklyPayment}
+                  value={
+                    plans?.weeklyPayment ? `$${plans?.weeklyPayment}` : "-"
+                  }
+                  disabled={!plans?.weeklyPayment}
                   expandKey="plan3"
                   onSelect={() =>
                     selectPlan(
                       "Plan 3",
                       "Weekly Payment",
-                      `$${plans?.weeklyPayment}`
+                      `$${plans?.weeklyPayment}`,
+                      settlementData?.benefits?.weeklyPayment
                     )
                   }
                 />
@@ -214,7 +232,9 @@ export default function SummarizedRecommendation({
                         mt: "8px",
                       }}
                     >
-                      ${settlementData?.avgMonthlySales}
+                      {settlementData?.avgMonthlySales
+                        ? `$${settlementData?.avgMonthlySales}`
+                        : "-"}
                     </Typography>
                   </Paper>
                 </Grid>
@@ -239,7 +259,9 @@ export default function SummarizedRecommendation({
                         mt: "8px",
                       }}
                     >
-                      {settlementData?.netProfitMargin}%
+                      {settlementData?.netProfitMargin
+                        ? `${settlementData?.netProfitMargin}%`
+                        : "-"}
                     </Typography>
                   </Paper>
                 </Grid>

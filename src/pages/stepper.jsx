@@ -11,6 +11,8 @@ import UploadFile from "../components/uploadFile";
 import { UploadFiles, UploadMcaAndStatements } from "../services/services";
 import { useToast } from "../toaster/toastContext";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setCreditorIds } from "../redux/slice/creditorDataSlice";
 
 export default function CaseStepper({ setCreateCaseSteps }) {
   const [activeStep, setActiveStep] = useState(0);
@@ -18,9 +20,11 @@ export default function CaseStepper({ setCreateCaseSteps }) {
   const [mcaSignedUrl, setMcaSignedUrl] = useState([]);
   const [statementFiles, setStatementFiles] = useState([]);
   const [creditors, setCreditors] = useState([]);
+  const [debtorId, setDebtorId] = useState();
   const [loading, setLoading] = useState(false);
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const extraSmallScreen = useMediaQuery("(max-width:600px)");
 
   const loginType = "google";
@@ -45,11 +49,20 @@ export default function CaseStepper({ setCreateCaseSteps }) {
           const res = await UploadMcaAndStatements(payload);
           if (res?.status === 200) {
             setActiveStep(activeStep + 1);
+            setCreditors(res?.data?.data?.creditors);
+            setDebtorId(res?.data?.data?.debtorId);
+            setLoading(false);
+            showToast(res?.data?.message, "success");
+          } else {
+            setLoading(false);
+            showToast(res?.response?.data?.message, "error");
           }
         }
       }
       if (activeStep === 1) {
-        navigate("/summary");
+        navigate(`/summary/${debtorId}`);
+        const creditorIds = creditors && creditors?.map((item) => item?.caseId);
+        dispatch(setCreditorIds(creditorIds));
       }
 
       if (activeStep === 0) {
@@ -75,7 +88,8 @@ export default function CaseStepper({ setCreateCaseSteps }) {
           };
           const res = await UploadMcaAndStatements(payload);
           if (res?.status === 200) {
-            setCreditors(res?.data?.data);
+            setCreditors(res?.data?.data?.creditors);
+            setDebtorId(res?.data?.data?.debtorId);
             setLoading(false);
             setActiveStep(activeStep + 1);
             showToast(res?.data?.message, "success");
@@ -86,7 +100,9 @@ export default function CaseStepper({ setCreateCaseSteps }) {
         }
       }
       if (activeStep === 2) {
-        navigate("/summary");
+        navigate(`/summary/${debtorId}`);
+        const creditorIds = creditors && creditors?.map((item) => item?.caseId);
+        dispatch(setCreditorIds(creditorIds));
       }
     }
   };

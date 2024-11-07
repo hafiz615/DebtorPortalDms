@@ -6,6 +6,9 @@ import { Colors } from "../config/default";
 import SummarizedRecommendation from "../screens/summarizedRecommendation";
 import SelectPlan from "../screens/selectPlan";
 import { GetSettlementRanges } from "../services/services";
+import { useSelector } from "react-redux";
+import { useToast } from "../toaster/toastContext";
+import { useParams } from "react-router-dom";
 
 const Summary = () => {
   const [settlementData, setSettlementData] = useState();
@@ -16,18 +19,26 @@ const Summary = () => {
     percentage: "",
   });
   const extraSmallScreen = useMediaQuery("(max-width:600px)");
+  const creditorIds = useSelector((state) => state.creditors.creditorIds);
+  const { showToast } = useToast();
+  const id = useParams();
 
-  const getSettlementRanges = async () => {
+  const getSettlementRanges = async (debtor) => {
     setLoading(true);
-    const res = await GetSettlementRanges();
+    const payload = { caseIds: creditorIds };
+    const res = await GetSettlementRanges(payload, debtor?.id);
     if (res?.status === 200) {
       setLoading(false);
       setSettlementData(res?.data?.data);
+    } else {
+      setLoading(false);
+      const errorMessage = res?.response?.data?.message;
+      showToast(errorMessage, "error");
     }
   };
 
   useEffect(() => {
-    getSettlementRanges();
+    getSettlementRanges(id);
   }, []);
 
   return (

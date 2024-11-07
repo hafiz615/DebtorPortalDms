@@ -38,17 +38,22 @@ const commonTextStyles = {
   fontWeight: "700",
 };
 
-const cardsData = [
-  { name: "Savings", value: "35%" },
-  { name: "Cash Flow", value: "$35,000" },
-  { name: "Estimated Profits", value: "$9,000,000" },
-  { name: "Weeks To Be Free", value: "12" },
-];
-
 export default function SelectPlan({ selectedPlanInfo, settlementData }) {
   const [selectedValue, setSelectedValue] = useState("lumpSum");
   const smallScreen = useMediaQuery("(max-width:600px)");
   const navigate = useNavigate();
+  const cardsData = [
+    { name: "Savings", value: `${selectedPlanInfo?.benefits?.savings}%` },
+    { name: "Cash Flow", value: `$${selectedPlanInfo?.benefits?.cashFlow}` },
+    {
+      name: "Estimated Profits",
+      value: `$${selectedPlanInfo?.benefits?.estimatedProfit}`,
+    },
+    {
+      name: "Weeks To Be Free",
+      value: `$${selectedPlanInfo?.benefits?.weeksToBeFree}`,
+    },
+  ];
 
   return (
     <div
