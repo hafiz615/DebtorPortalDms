@@ -1,9 +1,9 @@
-import React, { useState } from "react";
-import { Grid, Card, CardContent, Typography, IconButton } from "@mui/material";
-import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import TextButton from "./textButton";
+import React from "react";
+import { Grid, Card, CardContent, Typography } from "@mui/material";
 import { Colors } from "../config/default";
 import { FONT_FAMILY } from "../constants/appConstatnts";
+import { useNavigate } from "react-router-dom";
+import TextButton from "./textButton";
 
 const typographyStyling = {
   fontFamily: "Nunito",
@@ -19,15 +19,14 @@ const textStyling = {
   marginTop: "1rem",
 };
 
-export const PlanCard = ({ planTitle, label, value, expandKey, onSelect }) => {
-  const [expand, setExpand] = useState({
-    plan1: false,
-    plan2: false,
-    plan3: false,
-  });
+export const PlanCard = ({ disabled, planTitle, label, value }) => {
+  const navigate = useNavigate();
+  const handleConfirm = () => {
+    navigate("/agreement");
+  };
 
   return (
-    <Grid item xs={12} md={4}>
+    <Grid item>
       <Card
         sx={{
           borderRadius: "10px",
@@ -44,37 +43,23 @@ export const PlanCard = ({ planTitle, label, value, expandKey, onSelect }) => {
           >
             {planTitle}
           </Typography>
-          <Typography sx={textStyling}>{label}</Typography>
+          <Typography sx={{ ...textStyling, fontWeight: "700" }}>
+            {label}
+          </Typography>
           <Typography sx={typographyStyling}>{value}</Typography>
+
           <TextButton
-            buttonText="CHOOSE PLAN"
+            buttonText="Select Plan"
             backgroundColor={Colors.PURPLE}
             hoverColor={Colors.PURPLE}
             borderRadius="10px"
             marginTop="1rem"
-            width="95%"
+            width="90%"
             height="2.5rem"
             padding="1.5rem 0rem"
-            onClick={onSelect}
+            onClick={handleConfirm}
+            disabled={disabled}
           />
-          <IconButton
-            onClick={() =>
-              setExpand((prevState) => ({
-                ...prevState,
-                [expandKey]: !prevState?.[expandKey],
-              }))
-            }
-            sx={{ mt: "10px" }}
-          >
-            {expand?.[expandKey] ? (
-              <ExpandLess sx={{ color: Colors.PURPLE }} />
-            ) : (
-              <ExpandMore sx={{ color: Colors.PURPLE }} />
-            )}
-          </IconButton>
-          {expand?.[expandKey] && (
-            <Typography sx={textStyling}>Benefits</Typography>
-          )}
         </CardContent>
       </Card>
     </Grid>

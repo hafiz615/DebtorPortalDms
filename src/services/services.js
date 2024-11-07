@@ -51,10 +51,11 @@ export const UploadFiles = async (data) => {
   }
 };
 
-export const GetSettlementRanges = async () => {
+export const GetSettlementRanges = async (payload, id) => {
   try {
-    return await axios.get(
-      BASE_URL + `/v1/debtor/analyzeAndGetSettlementRanges`,
+    return await axios.post(
+      BASE_URL + `/v1/debtor/analyzeAndGetSettlementRanges/${id}`,
+      payload,
       setHeaders()
     );
   } catch (error) {

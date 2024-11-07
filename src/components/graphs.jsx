@@ -30,10 +30,13 @@ const months = [
 ];
 
 const prepareSalesData = (salesData) => {
-  return salesData?.map((sales, index) => ({
-    month: months[index],
-    sales,
-  }));
+  return salesData?.map((entry) => {
+    const [monthYear, sales] = Object.entries(entry)[0];
+    return {
+      month: monthYear,
+      sales: sales,
+    };
+  });
 };
 
 export default function Graphs({ salesData, title }) {

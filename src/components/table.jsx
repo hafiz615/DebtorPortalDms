@@ -1,5 +1,4 @@
 import React from "react";
-
 import {
   Table,
   TableBody,
@@ -17,22 +16,43 @@ export default function CustomTable({ tableHeader, rows }) {
       <Table>
         <TableHead sx={{ backgroundColor: Colors.PURPLE }}>
           <TableRow>
-            {tableHeader?.map((item) => (
-              <TableCell sx={{ color: Colors.WHITE, fontFamily: "Nunito" }}>
+            {tableHeader?.map((item, index) => (
+              <TableCell
+                key={index}
+                sx={{ color: Colors.WHITE, fontFamily: "Nunito" }}
+              >
                 {item}
               </TableCell>
             ))}
           </TableRow>
         </TableHead>
-        <TableBody>
-          {rows?.map((item) => (
+        {rows?.length > 0 ? (
+          <TableBody>
+            {rows?.map((item, rowIndex) => (
+              <TableRow key={rowIndex}>
+                {Object.entries(item)?.map(([key, value], cellIndex) => (
+                  <TableCell sx={{ height: "2rem" }} key={cellIndex}>
+                    {value}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        ) : (
+          <TableBody>
             <TableRow>
-              {Object.entries(item)?.map(([key, value]) => (
-                <TableCell>{value}</TableCell>
-              ))}
+              <TableCell
+                colSpan={tableHeader?.length || 1}
+                sx={{
+                  textAlign: "center",
+                  fontFamily: "Nunito",
+                }}
+              >
+                No Data
+              </TableCell>
             </TableRow>
-          ))}
-        </TableBody>
+          </TableBody>
+        )}
       </Table>
     </TableContainer>
   );
