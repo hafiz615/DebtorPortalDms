@@ -42,18 +42,6 @@ export default function SelectPlan({ selectedPlanInfo, settlementData }) {
   const [selectedValue, setSelectedValue] = useState("lumpSum");
   const smallScreen = useMediaQuery("(max-width:600px)");
   const navigate = useNavigate();
-  const cardsData = [
-    { name: "Savings", value: `${selectedPlanInfo?.benefits?.savings}%` },
-    { name: "Cash Flow", value: `$${selectedPlanInfo?.benefits?.cashFlow}` },
-    {
-      name: "Estimated Profits",
-      value: `$${selectedPlanInfo?.benefits?.estimatedProfit}`,
-    },
-    {
-      name: "Weeks To Be Free",
-      value: `$${selectedPlanInfo?.benefits?.weeksToBeFree}`,
-    },
-  ];
 
   return (
     <div
@@ -125,48 +113,7 @@ export default function SelectPlan({ selectedPlanInfo, settlementData }) {
               </Card>
             </Grid>
           </Grid>
-          <Typography sx={commonTextStyles}>Selected Plan Benefits</Typography>
-          <Grid container sx={{ justifyContent: "space-between" }}>
-            {cardsData?.map((item) => (
-              <Grid
-                container
-                item
-                xs={12}
-                md={2.75}
-                sx={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  border: `3px solid ${Colors.PURPLE}`,
-                  borderRadius: "16px",
-                  height: "10rem",
-                  mb: { xs: "10px", md: "0" },
-                }}
-              >
-                <Typography
-                  sx={{
-                    textAlign: "center",
-                    fontFamily: FONT_FAMILY,
-                    fontSize: "1.25rem",
-                  }}
-                >
-                  {item?.name}
-                </Typography>
-                <Typography
-                  sx={{
-                    textAlign: "center",
-                    fontFamily: FONT_FAMILY,
-                    mt: "10px",
-                    color: Colors.PURPLE,
-                    fontWeight: "700",
-                    fontSize: "1.25rem",
-                  }}
-                >
-                  {item?.value}
-                </Typography>
-              </Grid>
-            ))}
-          </Grid>
+
           <Typography sx={commonTextStyles}>
             {smallScreen ? CustomerServiceMessageShort : CustomerServiceMessage}
           </Typography>

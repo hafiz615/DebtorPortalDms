@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 
 const Agreement = () => {
   const userInfo = useSelector((state) => state.user.user);
+  const videoUrl = useSelector((state) => state.videoUrl.videoUrl);
   const [email, setEmail] = useState(userInfo?.email || "");
   const extraSmallScreen = useMediaQuery("(max-width:600px)");
   const navigate = useNavigate();
@@ -98,7 +99,7 @@ const Agreement = () => {
               style={{ borderRadius: "10px" }}
               width="100%"
               height="100%"
-              src="https://www.youtube.com/embed/RGOj5yH7evk"
+              src={videoUrl}
               title="Embedded Video"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

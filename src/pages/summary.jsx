@@ -4,24 +4,20 @@ import { CircularProgress, Grid, useMediaQuery } from "@mui/material";
 import AppLogo from "../assets/appLogo.png";
 import { Colors } from "../config/default";
 import SummarizedRecommendation from "../screens/summarizedRecommendation";
-import SelectPlan from "../screens/selectPlan";
 import { GetSettlementRanges } from "../services/services";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useToast } from "../toaster/toastContext";
 import { useParams } from "react-router-dom";
+import { setVideoUrl } from "../redux/slice/videoUrlSlice";
 
 const Summary = () => {
   const [settlementData, setSettlementData] = useState();
   const [loading, setLoading] = useState(false);
-  const [selectedPlanInfo, setSelectedPlanInfo] = useState({
-    plan: "",
-    share: "",
-    percentage: "",
-  });
   const extraSmallScreen = useMediaQuery("(max-width:600px)");
   const creditorIds = useSelector((state) => state.creditors.creditorIds);
   const { showToast } = useToast();
   const id = useParams();
+  const dispatch = useDispatch();
 
   const getSettlementRanges = async (debtor) => {
     setLoading(true);
@@ -30,6 +26,7 @@ const Summary = () => {
     if (res?.status === 200) {
       setLoading(false);
       setSettlementData(res?.data?.data);
+      dispatch(setVideoUrl(res?.data?.data?.videoUrl));
     } else {
       setLoading(false);
       const errorMessage = res?.response?.data?.message;
@@ -98,17 +95,7 @@ const Summary = () => {
             >
               <img src={AppLogo} alt="App Logo" />
             </div>
-            {selectedPlanInfo?.plan ? (
-              <SelectPlan
-                selectedPlanInfo={selectedPlanInfo}
-                settlementData={settlementData}
-              />
-            ) : (
-              <SummarizedRecommendation
-                setSelectedPlanInfo={setSelectedPlanInfo}
-                settlementData={settlementData}
-              />
-            )}
+            <SummarizedRecommendation settlementData={settlementData} />
           </>
         )}
       </div>
